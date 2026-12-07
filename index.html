@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MiniModes — Интерактивная 3D-витрина</title>
+  <title>MiniModes — Создаем игры и зарабатываем Robux</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- 3D Canvas на весь экран -->
+  <!-- 3D Canvas на весь экран (фон) -->
   <canvas id="sceneCanvas"></canvas>
 
   <!-- Весь контент сайта поверх 3D -->
@@ -34,8 +34,8 @@
     <section class="hero">
       <div class="container hero-content">
         <span class="badge">Roblox Mini-Game Studio</span>
-        <h1>Создаём <span class="accent">мини-режимы</span><br>для Roblox</h1>
-        <p>Паркуры, обби, симуляторы и PvP-арены под ключ. Кликай по кубикам, чтобы разбить их!</p>
+        <h1>Создаём <span class="accent">мини-режимы</span><br>и зарабатываем <span style="color: #F5A623; text-shadow: 0 0 20px rgba(245, 166, 35, 0.5);">Robux</span></h1>
+        <p>Кликай по кубикам на фоне, чтобы превратить их в золотые Робуксы. Мы делаем игры, которые приносят реальный доход.</p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary">Заказать режим</a>
         </div>
@@ -49,12 +49,13 @@
       <div class="section-title">
         <span class="eyebrow">Возможности</span>
         <h2>Что мы делаем</h2>
+        <p>От простых обби до сложных экономических симуляторов с выводом средств.</p>
       </div>
       <div class="features-grid">
         <div class="feature-card">
           <div class="feature-icon" style="background:#E2231A">🏃</div>
           <h3>Паркуры и обби</h3>
-          <p>Динамичные трассы с вращающимися платформами и чекпоинтами.</p>
+          <p>Динамичные трассы с вращающимися платформами и чекпоинтами для удержания игроков.</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon" style="background:#00A2FF">⚔️</div>
@@ -62,9 +63,9 @@
           <p>Боевые режимы с оружием, классами и сбалансированными картами.</p>
         </div>
         <div class="feature-card">
-          <div class="feature-icon" style="background:#00B06F">💎</div>
-          <h3>Симуляторы</h3>
-          <p>Кликеры, тайкуны и прокачка с внутриигровым магазином.</p>
+          <div class="feature-icon" style="background:#F5A623">💎</div>
+          <h3>Симуляторы и тайкуны</h3>
+          <p>Кликеры, прокачка и внутриигровая экономика, завязанная на Робуксах и Gamepasses.</p>
         </div>
       </div>
     </div>
@@ -75,7 +76,7 @@
     <div class="container">
       <div class="cta-box">
         <h2>Готовы создать свой режим?</h2>
-        <p>Расскажите идею — предложим концепт и сроки.</p>
+        <p>Расскажите идею — предложим концепт, сроки и стратегию монетизации.</p>
         <form class="cta-form" onsubmit="event.preventDefault(); alert('Заявка отправлена! (демо)');">
           <input type="text" placeholder="Ваше имя" required />
           <input type="email" placeholder="Email или Discord" required />
@@ -91,6 +92,7 @@
     </div>
   </footer>
 
+  <!-- Подключение Three.js через Import Map -->
   <script type="importmap">
   {
     "imports": {
