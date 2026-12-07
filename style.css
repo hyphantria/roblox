@@ -1,0 +1,335 @@
+:root {
+  --bg: #1a1c1e;
+  --card: #ffffff;
+  --text: #ffffff;
+  --muted: #a0a0a0;
+  --roblox-red: #E2231A;
+  --roblox-dark: #1a1c1e;
+  --roblox-blue: #00A2FF;
+  --radius: 12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .logo, .btn {
+  font-family: 'Fredoka', sans-serif;
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- 3D CANVAS (FULLSCREEN FIXED) ---------- */
+#sceneCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1; /* Уходит на задний план */
+  outline: none;
+  cursor: crosshair;
+}
+
+/* ---------- CONTENT WRAPPER ---------- */
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+  pointer-events: none; /* Пропускаем клики сквозь пустые места */
+}
+
+/* Но кликабельные элементы должны ловить клики */
+header, .hero-content, .btn, .nav-links a {
+  pointer-events: auto;
+}
+
+/* ---------- Header ---------- */
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.5px;
+}
+
+.logo span { color: var(--roblox-red); }
+
+.logo-block {
+  width: 28px;
+  height: 28px;
+  background: var(--roblox-red);
+  border-radius: 6px;
+  transform: rotate(15deg);
+  box-shadow: inset -4px -4px 0 rgba(0,0,0,0.15);
+}
+
+.nav-links { display: flex; gap: 28px; }
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: #fff; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-primary {
+  background: var(--roblox-red);
+  color: #fff;
+  box-shadow: 0 4px 0 #a8140e;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #a8140e;
+}
+
+.btn-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #a8140e;
+}
+
+/* ---------- Hero (Поверх 3D) ---------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 80px; /* Отступ под хедер */
+}
+
+.hero-content {
+  max-width: 600px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.1);
+  border: 2px solid var(--roblox-red);
+  color: #fff;
+  margin-bottom: 24px;
+  backdrop-filter: blur(4px);
+}
+
+h1 {
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin-bottom: 24px;
+}
+
+h1 .accent { color: var(--roblox-red); }
+
+.hero p {
+  color: var(--muted);
+  font-size: 18px;
+  max-width: 500px;
+  margin-bottom: 32px;
+}
+
+/* ---------- Секции с фоном (чтобы перекрыть 3D при скролле) ---------- */
+section:not(.hero) {
+  position: relative;
+  z-index: 2;
+  padding: 80px 0;
+  background: #f0f0f0; /* Светлый фон для остального сайта */
+  color: #1a1a1a;
+}
+
+/* ---------- Features ---------- */
+.features-section { background: #f0f0f0 !important; }
+
+.section-title {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 48px;
+}
+
+.section-title .eyebrow {
+  color: var(--roblox-red);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+.section-title h2 {
+  font-size: clamp(32px, 4.5vw, 48px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 8px 0 12px;
+}
+
+.section-title p { color: #6b6b6b; font-size: 16px; }
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 32px;
+  border: 2px solid #e8e8e8;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.1);
+  border-color: var(--roblox-red);
+}
+
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  margin-bottom: 20px;
+  box-shadow: inset -4px -4px 0 rgba(0,0,0,0.15);
+}
+
+.feature-card h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.feature-card p { color: #6b6b6b; font-size: 15px; }
+
+/* ---------- CTA ---------- */
+.cta-section { background: #f0f0f0 !important; }
+
+.cta-box {
+  background: var(--roblox-dark);
+  border-radius: 20px;
+  padding: 64px 48px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-box::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 200px; height: 200px;
+  background: var(--roblox-red);
+  border-radius: 40px;
+  transform: rotate(20deg);
+  opacity: 0.15;
+}
+
+.cta-box h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.cta-box p {
+  color: #b0b0b0;
+  margin-bottom: 32px;
+  position: relative;
+}
+
+.cta-form {
+  display: flex;
+  gap: 12px;
+  max-width: 560px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+}
+
+.cta-form input {
+  flex: 1;
+  min-width: 200px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  border: 2px solid #333;
+  background: #2a2d30;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+}
+
+.cta-form input:focus { border-color: var(--roblox-red); }
+.cta-form input::placeholder { color: #777; }
+
+/* ---------- Footer ---------- */
+footer {
+  position: relative;
+  z-index: 2;
+  padding: 32px 0;
+  background: var(--roblox-dark);
+  border-top: 2px solid #333;
+}
+
+.footer-inner p {
+  color: #888;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .features-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .nav-links, header .btn { display: none; }
+  .features-grid { grid-template-columns: 1fr; }
+  .cta-box { padding: 48px 24px; }
+  section:not(.hero) { padding: 56px 0; }
+  .hero-content { text-align: center; margin: 0 auto; }
+}

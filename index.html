@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniModes — Интерактивная 3D-витрина</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 3D Canvas на весь экран -->
+  <canvas id="sceneCanvas"></canvas>
+
+  <!-- Весь контент сайта поверх 3D -->
+  <div class="content-wrapper">
+    <!-- Header -->
+    <header>
+      <div class="container nav">
+        <div class="logo">
+          <span class="logo-block"></span>
+          Mini<span>Modes</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#features">Возможности</a>
+          <a href="#contact">Заказать</a>
+        </nav>
+        <a href="#contact" class="btn btn-primary">Создать режим</a>
+      </div>
+    </header>
+
+    <!-- Hero (Наложен поверх 3D) -->
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="badge">Roblox Mini-Game Studio</span>
+        <h1>Создаём <span class="accent">мини-режимы</span><br>для Roblox</h1>
+        <p>Паркуры, обби, симуляторы и PvP-арены под ключ. Кликай по кубикам, чтобы разбить их!</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Заказать режим</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Features (Скроллится поверх 3D) -->
+  <section id="features" class="features-section">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">Возможности</span>
+        <h2>Что мы делаем</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#E2231A">🏃</div>
+          <h3>Паркуры и обби</h3>
+          <p>Динамичные трассы с вращающимися платформами и чекпоинтами.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#00A2FF">⚔️</div>
+          <h3>PvP-арены</h3>
+          <p>Боевые режимы с оружием, классами и сбалансированными картами.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="background:#00B06F">💎</div>
+          <h3>Симуляторы</h3>
+          <p>Кликеры, тайкуны и прокачка с внутриигровым магазином.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <h2>Готовы создать свой режим?</h2>
+        <p>Расскажите идею — предложим концепт и сроки.</p>
+        <form class="cta-form" onsubmit="event.preventDefault(); alert('Заявка отправлена! (демо)');">
+          <input type="text" placeholder="Ваше имя" required />
+          <input type="email" placeholder="Email или Discord" required />
+          <button type="submit" class="btn btn-primary">Отправить</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 MiniModes. Фан-проект, не связан с Roblox Corporation.</p>
+    </div>
+  </footer>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
